@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Form Validation</title>
+  <style>
+    .error { color: red; }
+    .success { color: green; }
+  </style>
+</head>
+<body>
+  <h2>Registration Form</h2>
+  <form id="myForm">
+    <label>Name:</label>
+    <input type="text" id="name"><br><br>
+
+    <label>Email:</label>
+    <input type="text" id="email"><br><br>
+
+    <label>Password:</label>
+    <input type="password" id="password"><br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="message"></p>
+
+  <script>
+    document.getElementById("myForm").addEventListener("submit", function(event) {
+      event.preventDefault(); // prevent form from submitting
+
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let password = document.getElementById("password").value.trim();
+      let message = document.getElementById("message");
+
+      // Email regex pattern
+      let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+      if (name === "") {
+        message.textContent = "Name cannot be empty!";
+        message.className = "error";
+      } else if (!email.match(emailPattern)) {
+        message.textContent = "Please enter a valid email!";
+        message.className = "error";
+      } else if (password.length < 6) {
+        message.textContent = "Password must be at least 6 characters!";
+        message.className = "error";
+      } else {
+        message.textContent = "Form submitted successfully!";
+        message.className = "success";
+      }
+    });
+  </script>
+</body>
+</html>
